@@ -1,0 +1,146 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: "Segoe UI", sans-serif;
+  background-color: #f0f0f0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+h2 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #888;
+  margin-bottom: 16px;
+}
+.task1 h1.test {
+  font-size: 36px;
+  position: relative;
+  display: inline-block;
+  color: red;
+}
+.task1 h1.test::after {
+  content: "";
+  background: rgb(32, 30, 30);
+  display: block;
+  height: 100%;
+  border-radius: 8px;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateX(0);
+  transition: transform 0.6s ease;
+  z-index: -1;
+}
+.task1 h1.test:hover::after {
+  transform: translateX(100%);
+}
+.stagger {
+  font-size: 48px;
+}
+
+.stagger span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(100%);
+  animation: reveal 0.6s ease forwards;
+}
+
+.stagger span:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.stagger span:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+.stagger span:nth-child(3) {
+  animation-delay: 0.5s;
+}
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(100px);
+  transition: all 0.6s ease;
+}
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(100px);
+  transition: all 0.6s ease;
+}
+.scroll-reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+.task2 .container {
+  background: #dfe6e9;
+  padding: 10px;
+  border: 2px dashed #b2bec3;
+}
+.task2 .box {
+  float: left;
+  width: 120px;
+  height: 80px;
+  background: #74b9ff;
+  margin: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+}
+.task3 .hero {
+  position: relative;
+  height: 200px;
+  background: url("https://picsum.photos/seed/sundown/800/200") center/cover
+    no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.task3 .hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+}
+.task3 .hero h1 {
+  position: relative;
+  color: white;
+  font-size: 36px;
+  z-index: 1;
+}
+.task4 form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 300px;
+}
+.task4 input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-top: 4px;
+}
+.task4 label.required::after {
+  content: "*";
+  color: red;
+  margin-left: 4px;
+}
+
+@keyframes reveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

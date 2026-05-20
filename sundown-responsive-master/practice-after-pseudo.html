@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice — ::after Pseudo Element</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f4f4f4;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+        }
+
+        h2 {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #888;
+            margin-bottom: 16px;
+        }
+
+        /* ============================================
+           TASK 1 — Decorative underline under a heading
+           Use ::after to draw a short colored bar below h1
+        ============================================ */
+
+        .task1 h1 {
+            font-size: 32px;
+            display: inline-block;
+            position: relative;
+        }
+
+        .task1 h1::after {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: #ff6b6b;
+            border-radius: 2px;
+            margin-top: 8px;
+        }
+
+
+        /* ============================================
+           TASK 2 — Clearfix
+           Float two boxes inside a container — without
+           ::after the container collapses. With ::after
+           it wraps correctly.
+        ============================================ */
+
+        .task2 .container {
+            background: #dfe6e9;
+            padding: 10px;
+            border: 2px dashed #b2bec3;
+        }
+
+        /* Remove this rule to see the container collapse */
+        .task2 .container::after {
+            content: "";
+            display: block;
+            clear: both;
+        }
+
+        .task2 .box {
+            float: left;
+            width: 120px;
+            height: 80px;
+            background: #74b9ff;
+            margin: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+
+        /* ============================================
+           TASK 3 — Dark overlay on a hero / banner section
+           position: relative on parent + position: absolute
+           on ::after creates an overlay without extra HTML
+        ============================================ */
+
+        .task3 .hero {
+            position: relative;
+            height: 200px;
+            background: url('https://picsum.photos/seed/sundown/800/200') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .task3 .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .task3 .hero h1 {
+            position: relative;
+            z-index: 1; /* sits above the ::after overlay */
+            color: white;
+            font-size: 28px;
+            letter-spacing: 2px;
+        }
+
+
+        /* ============================================
+           TASK 4 — Required field label (asterisk badge)
+           ::after injects a red * after every .required label
+        ============================================ */
+
+        .task4 form {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-width: 320px;
+        }
+
+        .task4 label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2d3436;
+        }
+
+        .task4 label.required::after {
+            content: " *";
+            color: red;
+        }
+
+        .task4 input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-top: 4px;
+            display: block;
+        }
+
+
+        /* ============================================
+           TASK 5 — Tooltip on hover
+           ::after pulls text from the data-tooltip attribute
+           and shows it when the button is hovered
+        ============================================ */
+
+        .task5 .btn-wrap {
+            display: inline-block;
+            position: relative;
+        }
+
+        .task5 button {
+            padding: 10px 24px;
+            background: #6c5ce7;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .task5 .btn-wrap::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2d3436;
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        .task5 .btn-wrap:hover::after {
+            opacity: 1;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- TASK 1 — Decorative underline -->
+    <section class="task1">
+        <h2>Task 1 — Decorative underline using ::after</h2>
+        <h1>About Us</h1>
+    </section>
+
+    <!-- TASK 2 — Clearfix -->
+    <section class="task2">
+        <h2>Task 2 — Clearfix with ::after (container wraps floated children)</h2>
+        <div class="container">
+            <div class="box">Box 1</div>
+            <div class="box">Box 2</div>
+            <div class="box">Box 3</div>
+        </div>
+    </section>
+
+    <!-- TASK 3 — Overlay on hero section -->
+    <section class="task3">
+        <h2>Task 3 — Dark overlay on hero section using ::after</h2>
+        <div class="hero">
+            <h1>Sundown Studio</h1>
+        </div>
+    </section>
+
+    <!-- TASK 4 — Required field asterisk -->
+    <section class="task4">
+        <h2>Task 4 — Required field asterisk (*) injected via ::after</h2>
+        <form>
+            <div>
+                <label class="required">Full Name</label>
+                <input type="text" placeholder="John Doe">
+            </div>
+            <div>
+                <label class="required">Email</label>
+                <input type="email" placeholder="john@example.com">
+            </div>
+            <div>
+                <label>Phone (optional)</label>
+                <input type="tel" placeholder="+91 9999999999">
+            </div>
+        </form>
+    </section>
+
+    <!-- TASK 5 — Tooltip on hover -->
+    <section class="task5">
+        <h2>Task 5 — Tooltip using ::after + attr(data-tooltip)</h2>
+        <div class="btn-wrap" data-tooltip="Click to submit your form">
+            <button>Submit</button>
+        </div>
+    </section>
+
+</body>
+</html>

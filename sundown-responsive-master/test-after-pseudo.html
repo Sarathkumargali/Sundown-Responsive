@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Practice Pseudo Elements</title>
+    <link rel="stylesheet" href="practice-after-pseudo.css" />
+  </head>
+  <body>
+    <div class="task1">
+      <h2>Task 1 — Decorative underline using ::after</h2>
+      <h1 class="test">About Us</h1>
+      <h1 class="stagger">
+        <span>Hello</span>
+        <span>Mahesh</span>
+        <span>Welcome</span>
+      </h1>
+      <h1 class="scroll-reveal">Hello Mahesh</h1>
+    </div>
+    <div class="task2">
+        <h2>Task 2 — Clearfix using ::after</h2>
+        <div class="container">
+            <div class="box box1">Box 1</div>
+            <div class="box box2">Box 2</div>
+            <div class="box box3">Box 3</div>
+        </div>
+    </div>
+    <div class="task3">
+        <h2>Task 3 — Dark overlay on hero section using ::after</h2>
+        <div class="hero">
+            <h1>Sundown Studio</h1>
+        </div>
+    </div>
+    <div class="task4">
+         <h2>Task 4 — Required field asterisk (*) injected via ::after</h2>
+         <form action="">
+            <div>
+                <label class="required">Full Name</label>
+                <input type="text" placeholder="John Doe">
+            </div>
+            <div>
+                <label class="required">Email</label>
+                <input type="email" placeholder="john.doe@example.com">
+            </div>
+            <div>
+                <label>Phone (optional)</label>
+                <input type="tel" placeholder="+91 9999999999">
+            </div>
+         </form>
+    </div>
+    <script src="practice-after-pseudo.js"></script>
+  </body>
+</html>
